@@ -5,6 +5,8 @@ from passlib.context import CryptContext
 
 from app.core.config import settings
 
+from jose import jwt, JWTError
+
 pwd_context = CryptContext(
     schemes=["bcrypt"],
     deprecated="auto"
@@ -39,3 +41,16 @@ def create_access_token(data: dict):
         settings.SECRET_KEY,
         algorithm=settings.ALGORITHM
     )
+
+def decode_token(token: str):
+    try:
+        payload = jwt.decode(
+            token,
+            settings.SECRET_KEY,
+            algorithms=[settings.ALGORITHM]
+        )
+
+        return payload
+
+    except JWTError:
+        return None
