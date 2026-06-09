@@ -3,6 +3,7 @@ from fastapi import APIRouter
 from app.schemas.rate_limit import RateLimitRequest
 from app.services.fixed_window_service import FixedWindowService
 from app.services.sliding_window_service import SlidingWindowService
+from app.services.token_bucket_service import TokenBucketService
 
 router = APIRouter(
     prefix="/limit",
@@ -23,5 +24,13 @@ def check_sliding_window(
     payload: RateLimitRequest
 ):
     return SlidingWindowService.check(
+        payload.api_key
+    )
+
+@router.post("/token-bucket")
+def check_token_bucket(
+    payload: RateLimitRequest
+):
+    return TokenBucketService.check(
         payload.api_key
     )
