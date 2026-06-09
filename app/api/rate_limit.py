@@ -5,6 +5,9 @@ from app.services.fixed_window_service import FixedWindowService
 from app.services.sliding_window_service import SlidingWindowService
 from app.services.token_bucket_service import TokenBucketService
 from app.services.rate_limiter_factory import RateLimiterFactory
+from app.services.lua_rate_limiter_service import (
+    LuaRateLimiterService
+)
 
 router = APIRouter(
     prefix="/limit",
@@ -46,5 +49,29 @@ def check_with_factory(
     )
 
     return limiter.check(
+        payload.api_key
+    )
+
+@router.post("/lua/fixed-window")
+def lua_fixed_window(
+    payload: RateLimitRequest
+):
+    return LuaRateLimiterService.fixed_window(
+        payload.api_key
+    )
+
+@router.post("/lua/sliding-window")
+def lua_sliding_window(
+    payload: RateLimitRequest
+):
+    return LuaRateLimiterService.sliding_window(
+        payload.api_key
+    )
+
+@router.post("/lua/token-bucket")
+def lua_token_bucket(
+    payload: RateLimitRequest
+):
+    return LuaRateLimiterService.token_bucket(
         payload.api_key
     )
