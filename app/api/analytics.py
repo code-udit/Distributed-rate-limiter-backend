@@ -5,6 +5,10 @@ from app.models.request_log import RequestLog
 
 from sqlalchemy import func
 
+from fastapi import Query
+
+from fastapi import HTTPException
+
 
 router = APIRouter(
     prefix="/analytics",
@@ -46,18 +50,46 @@ def analytics_overview():
             "blocked_requests": blocked_requests
         }
 
+    except Exception as e:
+
+        raise HTTPException(
+            status_code=500,
+            detail=str(e)
+        )
+
     finally:
+
         db.close()
 
+
+
+
 @router.get("/usage")
-def analytics_usage():
+@router.get("/usage")
+def analytics_usage(
+    skip: int = Query(0, ge=0),
+    limit: int = Query(10, ge=1, le=100),
+    algorithm: str | None = None
+):
 
     db = SessionLocal()
 
     try:
 
+        query = db.query(
+            RequestLog
+        )
+
+        if algorithm:
+
+            query = query.filter(
+                RequestLog.algorithm == algorithm
+            )
+
         logs = (
-            db.query(RequestLog)
+            query
+            .offset(skip)
+            .limit(limit)
             .all()
         )
 
@@ -75,6 +107,8 @@ def analytics_usage():
 
     finally:
         db.close()
+
+
 
 @router.get("/trends")
 def analytics_trends():
