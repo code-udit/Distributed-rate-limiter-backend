@@ -4,6 +4,9 @@ from sqlalchemy.orm import relationship
 
 from app.db.base import Base
 
+from sqlalchemy import String
+from sqlalchemy import Float
+
 
 class RequestLog(Base):
     __tablename__ = "request_logs"
@@ -25,4 +28,14 @@ class RequestLog(Base):
     api_key = relationship(
         "ApiKey",
         back_populates="request_logs"
+    )
+
+    algorithm = Column(
+        String,
+        nullable=False
+    )
+
+    latency = Column(
+        Float,
+        nullable=False
     )

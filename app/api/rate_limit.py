@@ -1,3 +1,5 @@
+import time
+
 from fastapi import APIRouter
 
 from app.schemas.rate_limit import RateLimitRequest
@@ -8,6 +10,8 @@ from app.services.rate_limiter_factory import RateLimiterFactory
 from app.services.lua_rate_limiter_service import (
     LuaRateLimiterService
 )
+
+from app.services.analytics_service import AnalyticsService
 
 router = APIRouter(
     prefix="/limit",
@@ -44,13 +48,26 @@ def check_with_factory(
     algorithm: str,
     payload: RateLimitRequest
 ):
+    start_time = time.time()
+
     limiter = RateLimiterFactory.get_limiter(
         algorithm
     )
 
-    return limiter.check(
+    result = limiter.check(
         payload.api_key
     )
+
+    latency = time.time() - start_time
+
+    AnalyticsService.log_request(
+        api_key=payload.api_key,
+        algorithm=algorithm,
+        allowed=result["allowed"],
+        latency=latency
+    )
+
+    return result
 
 @router.post("/lua/fixed-window")
 def lua_fixed_window(
