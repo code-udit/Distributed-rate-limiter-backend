@@ -2,6 +2,7 @@ from fastapi import APIRouter
 
 from app.schemas.rate_limit import RateLimitRequest
 from app.services.fixed_window_service import FixedWindowService
+from app.services.sliding_window_service import SlidingWindowService
 
 router = APIRouter(
     prefix="/limit",
@@ -14,5 +15,13 @@ def check_rate_limit(
     payload: RateLimitRequest
 ):
     return FixedWindowService.check(
+        payload.api_key
+    )
+
+@router.post("/sliding-window")
+def check_sliding_window(
+    payload: RateLimitRequest
+):
+    return SlidingWindowService.check(
         payload.api_key
     )
