@@ -1,5 +1,9 @@
 # Distributed Rate Limiter Backend
 
+### 👨‍💻 Developed By
+
+**Udit U Gunagi**
+
 A production-oriented distributed rate limiting system built with FastAPI, PostgreSQL, Redis, Celery, and JWT Authentication.
 
 This project implements multiple rate limiting algorithms, distributed coordination using Redis, analytics tracking, background job processing, and production-ready API architecture.
