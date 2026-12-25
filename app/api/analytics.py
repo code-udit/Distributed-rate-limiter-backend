@@ -65,7 +65,6 @@ def analytics_overview():
 
 
 @router.get("/usage")
-@router.get("/usage")
 def analytics_usage(
     skip: int = Query(0, ge=0),
     limit: int = Query(10, ge=1, le=100),
