@@ -55,17 +55,6 @@ Supports:
 * Burst traffic
 * Smooth request handling
 
-### Strategy Pattern
-
-Rate limiting algorithms are implemented using the Strategy Pattern.
-
-Components:
-
-* FixedWindowLimiter
-* SlidingWindowLimiter
-* TokenBucketLimiter
-* RateLimiterFactory
-
 ### Redis Lua Scripts
 
 Atomic rate limiting operations using Redis Lua.
@@ -266,19 +255,13 @@ DELETE /keys/{id}
 ## Rate Limiting
 
 ```http
-POST /limit/check
-POST /limit/sliding-window
-POST /limit/token-bucket
-POST /limit/factory/{algorithm}
+POST /limit/fixed_window
+POST /limit/sliding_window
+POST /limit/token_bucket
 ```
 
-## Redis Lua Scripts
-
-```http
-POST /limit/lua/fixed-window
-POST /limit/lua/sliding-window
-POST /limit/lua/token-bucket
-```
+Each call needs an active API key in the body: `{"api_key": "rl_..."}`.
+All three run as atomic Redis Lua scripts (Redis 5 or newer).
 
 ## Analytics
 
@@ -391,7 +374,6 @@ http://127.0.0.1:8000/docs
 * Redis Caching
 * Redis Lua Scripting
 * JWT Authentication
-* Strategy Pattern
 * Celery Workers
 * Analytics Logging
 * API Key Management
