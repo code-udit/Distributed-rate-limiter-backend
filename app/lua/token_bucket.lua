@@ -2,7 +2,10 @@ local key = KEYS[1]
 
 local capacity = tonumber(ARGV[1])
 local refill_rate = tonumber(ARGV[2])
-local current_time = tonumber(ARGV[3])
+
+-- Use the Redis clock so every FastAPI instance agrees on the time
+local now = redis.call("TIME")
+local current_time = tonumber(now[1]) + tonumber(now[2]) / 1000000
 
 local tokens = redis.call(
     "HGET",
